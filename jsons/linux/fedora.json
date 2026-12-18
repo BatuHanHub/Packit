@@ -1,0 +1,41 @@
+{
+    "meta": {
+        "name": "fedora",
+        "version": "1.0.0",
+        "description": "Victory is for those who can say “Victory is mine”. Success is for those who can begin saying “I will succeed.” and say “I have succeeded.” in the end. -Mustafa Kemal Atatürk"
+    },
+    "system_info": {
+        "target_os_base": "posix",
+        "system_manager": {
+            "update": "dnf update -y",
+            "install": "dnf install -y"
+        },
+        "aur_manager": {
+            "update": "",
+            "install": ""
+        },
+        "flatpak_manager": {
+            "update": "flatpak update -y",
+            "install": "flatpak install -y"
+        }
+    },
+    "packages": {
+        "system": [
+            "htop"
+        ],
+        "aur": [],
+        "flatpak": [],
+        "ignore": []
+    },
+    "scripts": {
+        "pre_script": [
+            "echo \"prescript\""
+        ],
+        "mid_script": [
+            "echo \"midscript\""
+        ],
+        "post_script": [
+            "echo \"post script\""
+        ]
+    }
+}

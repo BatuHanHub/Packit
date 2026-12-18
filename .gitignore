@@ -1,0 +1,6 @@
+# directories
+__pycache__/
+logs/
+
+# files
+*.py[cod]

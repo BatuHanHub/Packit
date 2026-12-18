@@ -1,30 +1,9 @@
-r"""
-____             _     _ _   
-|  _ \ __ _  ____| | __(_) |_ 
-| |_) / _` |/ __| |/ /| | __|
-|  __/ (_| | (__|   < | | |_ 
-|_|   \__,_|\___|_|\_\|_|\__|
+__version__ = "4.1"
 
-Packit v4.0 - Cross-Platform CLI Package Management Automation Tool
-https://github.com/BatuHanHub/Packit/
-
-This program is free software: you can redistribute it and/or modify
-it under the terms of the GNU General Public License as published by
-BatuHanHub, either version 3 of the License, or
-(at your option) any later version.
-
-This program is distributed in the hope that it will be useful,
-but WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
-GNU General Public License for more details.
-
-You should receive a copy of the GNU General Public License
-along with this program. If not, see <https://www.gnu.org/licenses/>.
-"""
-
-__version__ = "4.0"
-
+import os
+import shutil
 import argparse
+import subprocess
 from core.detection import check_platform_compatibility
 from core.execute import start_execution
 from core.jsonutility import load_json, generate_json
@@ -54,12 +33,26 @@ if (__name__ == "__main__"):
         help='Generate a JSON file (default: template.json)'
     )
     parser.add_argument(
-        '-x',
+        '-b',
         '--os-base',
         type=str,
         choices=['nt', 'posix'],
         default='unknown',
         help='Operating system base for JSON generation (nt: Windows; posix: Linux, MacOS, BSD...)'
+    )
+    parser.add_argument(
+        '-l',
+        '--log',
+        type=str,
+        choices=['on', 'off'],
+        default= True,
+        help='Generate log file'
+    )
+    parser.add_argument(
+        '-c',
+        '--clear-cache',
+        action='store_true',
+        help='Clear log files'
     )
 
     args = parser.parse_args()
@@ -74,16 +67,23 @@ if (__name__ == "__main__"):
             if not is_compatible and not args.test:
                 print_error("Execution stopped due to operating system mismatch. Use -t / --test to preview commands anyway.")
 
-            else:
+            else:                    
                 try:
-                    start_execution(data, test=args.test)
+                    start_execution(data, log=args.log, test=args.test)
 
                 except KeyboardInterrupt as k:
                     print("Cya!")
 
+                except subprocess.CalledProcessError as e:
+                    print_error(f"Command failed (exit {e.returncode}): {e.cmd}")
+
     # generate json
     elif args.generate is not None:
         generate_json(args.os_base, args.generate)
+
+    elif args.clear_cache:
+        if os.path.isdir("logs"):
+            shutil.rmtree("logs")
 
     # nothing
     else:

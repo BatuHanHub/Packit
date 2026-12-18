@@ -43,16 +43,24 @@ def run_command_with_logging(cmd, log_file):
         shell=True, 
         stdout=subprocess.PIPE, 
         stderr=subprocess.STDOUT, 
-        text=True
+        text=True,
+        errors="replace"
     )
 
-    # read line to line
-    for line in process.stdout:
-        sys.stdout.write(line)
-        sys.stdout.flush()
-        log_file.write(line)
-        log_file.flush()
-        
-    process.wait()
+    try:
+        # read line to line
+        for line in process.stdout:
+            sys.stdout.write(line)
+            sys.stdout.flush()
+
+            if log_file != None:
+                log_file.write(line)
+                log_file.flush()
+
+    finally:
+        if process.stdout is not None:
+            process.stdout.close()
+        process.wait()
+
     if process.returncode != 0:
-        raise subprocess.CalledProcessError(process.returncode, cmd)    
+        raise subprocess.CalledProcessError(process.returncode, cmd)

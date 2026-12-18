@@ -95,10 +95,10 @@ Generate a starter configuration file based on your OS platform base (`posix` or
 python packit.py -g
 
 # Generate for Linux / macOS / BSD
-python packit.py -g myconfig.json -x posix
+python packit.py -g myconfig.json -b posix
 
 # Generate for Windows
-python packit.py -g myconfig.json -x nt
+python packit.py --generate myconfig.json --os-base nt
 
 ```
 
@@ -110,12 +110,20 @@ Preview all commands in sequence without executing them on your system:
 python packit.py -f ./jsons/linux/archlinux.json -t
 ```
 
+```bash
+python packit.py -f ./jsons/linux/archlinux.json --test
+```
+
 ### 4. Execute Installation 🚀
 
 Run package updates, install packages, and execute scripts:
 
 ```bash
 python packit.py -f ./jsons/linux/archlinux.json
+```
+
+```bash
+python packit.py --file ./jsons/linux/archlinux.json
 ```
 
 ---
@@ -128,7 +136,7 @@ git clone https://github.com/BatuHanHub/Packit.git
 cd Packit
 
 # Generate a starter configuration
-python packit.py -g home-setup.json -x posix
+python packit.py -g home-setup.json -b posix
 python packit.py --generate work-setup.json --os-base posix
 
 # Preview the commands
